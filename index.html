@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>八段锦学习</title>
+<meta name="claude:search" content="中文八段锦学习网页。可查看八式的动作步骤、呼吸配合与常见错误，并用跟练计时器按呼吸节奏依次练习。青瓷色调，适合初学者。Baduanjin, Eight Brocades qigong.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e6efe9;--card:#f7faf8;--ink:#16302b;--mute:#4d6a62;--line:#b5ccc2;--jade:#1f6f5c;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10201d;--card:#182d28;--ink:#e3efe9;--mute:#9dbbb0;--line:#35544b;--jade:#7cc7ae;--on:#0d201b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10201d;--card:#182d28;--ink:#e3efe9;--mute:#9dbbb0;--line:#35544b;--jade:#7cc7ae;--on:#0d201b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,"PingFang SC",sans-serif}
+main{max-width:640px;margin:auto;padding:32px 18px}
+h1,h2,summary,#name{font-family:"Noto Serif SC",serif}
+h1{font-size:3.2rem;font-weight:900;margin:0;letter-spacing:.1em}
+h2{margin:40px 0 10px;font-size:1.4rem}
+p{margin:6px 0}.m{color:var(--mute)}
+#player{background:var(--card);border-radius:20px;padding:22px;text-align:center;margin-top:22px}
+#ring{width:150px;height:150px;margin:16px auto;border-radius:50%;border:3px solid var(--jade);display:grid;place-items:center;font-size:1.8rem;transform:scale(.8);transition:transform 4s ease-in-out}
+#ring.in{transform:scale(1)}
+#name{font-size:1.3rem}
+button{font:inherit;border:1px solid var(--jade);background:none;color:var(--jade);border-radius:99px;padding:6px 20px;margin:4px;cursor:pointer}
+#go{background:var(--jade);color:var(--on)}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-size:1.15rem}
+ul{padding-left:1.2em}
+@media(prefers-reduced-motion:reduce){#ring{transition:none}}
+</style>
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-180.png">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<main>
+<h1>八段锦</h1>
+<p class="m">流传八百多年的传统健身功法。八个动作，缓慢柔和，一次约十几分钟，站着就能练。</p>
+
+<section id="player" aria-label="跟练计时器">
+<div id="name">预备势</div>
+<div id="ring">准备</div>
+<p class="m" id="info">每式 6 次呼吸（吸 4 秒，呼 4 秒）</p>
+<button id="go">开始跟练</button><button id="skip">下一式</button><button id="reset">重来</button>
+</section>
+
+<h2>八式要领</h2>
+<p class="m">点开查看做法。左右式动作两侧交替做。</p>
+<div id="list"></div>
+
+<h2>练习前后</h2>
+<ul>
+<li>预备：两脚与肩同宽，膝微屈，肩放松，下巴微收，自然呼吸片刻。</li>
+<li>收势：两手叠放于小腹，静立一会儿，再慢慢走动。</li>
+<li>动作幅度量力而行，不憋气；初学时先顺畅呼吸，再配合动作。</li>
+<li>出现疼痛、头晕、胸闷应立即停止。有心脑血管病、严重颈腰膝问题、术后或怀孕者，请先咨询医生。</li>
+<li>八段锦是锻炼方法，不能代替诊疗；各式名称中的脏腑说法出自传统养生理论。</li>
+</ul>
+</main>
+<script>
+const S=[
+["两手托天理三焦","两手腹前交叉，上举至胸前翻掌上托，抬头看手；稍停后两臂从两侧下落。","上托吸气，下落呼气","耸肩、挺肚子"],
+["左右开弓似射雕","开步下蹲成马步，一手作拉弓状，另一手食指竖起向侧推出，目视推手方向。","开弓吸气，收回呼气","上体前倾、膝盖内扣"],
+["调理脾胃须单举","一手翻掌上举过头，另一手下按于胯旁，上下对拉；左右交换。","对拉吸气，还原呼气","身体歪斜、手臂僵直"],
+["五劳七伤往后瞧","两臂伸直下垂，掌心向外旋，头缓缓转向一侧后方看，再转回。","后瞧吸气，转回呼气","转动身体代替转头、动作过猛"],
+["摇头摆尾去心火","马步，两手扶大腿，上体侧倾后俯身旋转，尾闾向反方向摆动。","动作放慢，呼吸自然","颈部僵硬、用力甩头"],
+["两手攀足固肾腑","两手上举后下按，经腋下后穿，沿腰背和腿后向下摩运至脚面，再缓缓起身。","起身吸气，下摩呼气","弯腰过猛、强行够脚；血压高者少低头"],
+["攒拳怒目增气力","马步握固，两拳置腰间，一拳缓缓向前冲出，瞪眼注视，旋腕抓握收回。","冲拳呼气，收回吸气","耸肩、猛力出拳"],
+["背后七颠百病消","两脚并拢，提起脚跟，头向上顶，稍停后脚跟下落轻震地面。","提踵吸气，下落呼气","下落过重；站不稳可扶墙"]];
+const $=id=>document.getElementById(id);
+$('list').innerHTML=S.map((s,i)=>`<details><summary>第${'一二三四五六七八'[i]}式　${s[0]}</summary><p>${s[1]}</p><p><b>呼吸：</b>${s[2]}</p><p class="m"><b>避免：</b>${s[3]}</p></details>`).join('');
+let i=0,t=0,timer=null;
+function show(){$('name').textContent=S[i][0];$('info').textContent=S[i][2]}
+function stop(label){clearInterval(timer);timer=null;$('go').textContent=label;$('ring').classList.remove('in')}
+function beat(){const p=t%8;$('ring').classList.toggle('in',p<4);$('ring').textContent=(p<4?'吸 ':'呼 ')+(4-p%4);$('info').textContent=S[i][2]+`　第 ${Math.floor(t/8)+1}/6 次`}
+function next(){t=0;if(i<7){i++;show();if(timer)beat()}else{stop('再练一遍');i=0;$('name').textContent='收势';$('ring').textContent='完成';$('info').textContent='两手叠放小腹，静立片刻'}}
+$('go').onclick=()=>{if(timer){stop('继续');return}show();beat();$('go').textContent='暂停';timer=setInterval(()=>{if(++t>=48)next();else beat()},1000)};
+$('skip').onclick=next;
+$('reset').onclick=()=>{stop('开始跟练');i=t=0;$('name').textContent='预备势';$('ring').textContent='准备';$('info').textContent='每式 6 次呼吸（吸 4 秒，呼 4 秒）'};
+</script>
+</body>
+</html>
